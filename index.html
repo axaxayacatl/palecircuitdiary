@@ -6,146 +6,44 @@
     <title>palecircuit diary</title>
     <link rel="icon" type="image/jpeg" href="6f71cff8c631d3de1539751cfe31518b.jpg">
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        height: 100%;
-        overflow-y: auto;
-      }
-
-      body {
-        background: #FFE4EC;
-        font-family: ui-monospace, "SF Mono", "IBM Plex Mono", "Roboto Mono", monospace;
-        font-size: 12px;
-        color: #333;
-        position: relative;
-      }
-
-      canvas {
-        position: absolute;
-        /* scrolls with page */
-        top: 0;
-        left: 0;
-        z-index: 0;
-        /* behind articles */
-        display: block;
-      }
-
-      #articles-container {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        z-index: 10;
-        align-items: center;
-        margin: 40px auto;
-        width: 100%;
-        max-width: 520px;
-        padding-bottom: 40px;
-      }
-
-      .article {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 120, 190, 0.12);
-        padding: 16px;
-        padding-bottom: 36px;
-        color: #e6e6e6;
-        text-shadow: 0 0 6px rgba(255, 255, 255, 0.05), 0 0 10px rgba(255, 120, 190, 0.03);
-        font-size: 12px;
-        backdrop-filter: blur(4px);
-        position: relative;
-        margin-bottom: 24px;
-        border-radius: 6px;
-      }
-
-      .thumbnail {
-        width: 100%;
-        max-width: 300px;
-        height: auto;
-        border: 1px solid rgba(255, 120, 190, 0.12);
-        object-fit: cover;
-        margin-bottom: 8px;
-      }
-
-      .article-content h3 {
-        font-size: 16px;
-        font-weight: 400;
-        color: #fff;
-        margin-bottom: 10px;
-        text-align: left;
-      }
-
-      .buttons-container {
-        position: absolute;
-        bottom: 8px;
-        right: 8px;
-        display: flex;
-        gap: 8px;
-      }
-
-      p {
-        margin-bottom: 10px;
-        line-height: 1.5;
-        font-size: 11px;
-        color: #ffffff;
-      }
-
-      .share-btn,
-      .link-btn {
-        font-size: 18px;
-        background: none;
-        border: none;
-        color: rgba(255, 120, 190, 0.7);
-        font-family: monospace, serif, sans-serif;
-        cursor: pointer;
-        text-decoration: none;
-        line-height: 1;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.08;
-        background-image: radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
-        background-size: 6px 6px;
-        mix-blend-mode: overlay;
-      }
-
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        background: radial-gradient(circle at center,
-            rgba(0, 0, 0, 0) 0%,
-            rgba(0, 0, 0, 0.15) 100%);
-      }
-
-      #pdf-banner {
-        width: 100%;
-        text-align: center;
-        font-family: ui-monospace, "SF Mono", "IBM Plex Mono", "Roboto Mono", monospace;
-        font-size: 10px;
-        color: #ffffff;
-        padding: 4px 0;
-        position: relative;
-        z-index: 15;
-      }
-    </style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap');
+:root{--bg:#ffe4ec;--bg2:#ffd2e2;--panel:rgba(255,255,255,.72);--panel2:rgba(255,247,250,.88);--ink:#382431;--muted:#956f83;--pink:#f04f91;--hot:#d92d78;--line:rgba(207,75,133,.22);--glow:rgba(240,79,145,.18);--mono:'IBM Plex Mono',monospace;--pixel:'Silkscreen',monospace}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;background:var(--bg)}body{min-height:100vh;background:radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.9),transparent 34%),radial-gradient(ellipse at 92% 24%,rgba(255,167,203,.34),transparent 32%),linear-gradient(135deg,#ffeaf1,#ffdce8 55%,#ffe8ef);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background-image:linear-gradient(rgba(218,76,137,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(218,76,137,.10) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+body:after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.42) 6px,transparent 7px)}
+a{color:var(--hot)}#pdf-banner{position:relative;z-index:2;width:100%;padding:8px 5vw;background:rgba(255,255,255,.58);border-bottom:1px solid var(--line);color:var(--hot);font:10px var(--pixel);letter-spacing:.08em;text-align:center;backdrop-filter:blur(12px)}
+.site-shell{width:min(1320px,100% - 48px);margin:auto;position:relative;z-index:1}.masthead{position:relative;margin:32px 0 16px;padding:36px 38px 32px;border:1px solid rgba(255,255,255,.92);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,245,249,.64));box-shadow:0 14px 44px rgba(183,83,128,.10),inset 0 1px 0 #fff;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;overflow:hidden}.masthead:before{content:"";position:absolute;right:-60px;top:-130px;width:380px;height:380px;border:1px solid rgba(240,79,145,.22);border-radius:50%;box-shadow:0 0 0 22px rgba(240,79,145,.035),0 0 0 48px rgba(240,79,145,.03),0 0 0 76px rgba(240,79,145,.025);pointer-events:none}.masthead:after{content:"SYS.ONLINE  /  PC-DIARY";position:absolute;right:26px;top:18px;color:#c77c9e;font:9px var(--pixel);letter-spacing:.08em}.eyebrow,.micro{font:9px var(--pixel);letter-spacing:.12em;color:var(--hot);text-transform:uppercase}.brand{font:clamp(30px,5.8vw,72px)/1.08 var(--pixel);letter-spacing:-.065em;text-transform:uppercase;margin:18px 0 14px;max-width:850px;color:#573346;text-shadow:2px 2px 0 rgba(240,79,145,.12)}.brand span{color:var(--pink);display:block}.dek{max-width:620px;color:#805d70;font-size:12px}.issue-stamp{position:relative;z-index:1;border:1px solid rgba(217,45,120,.38);border-radius:14px;padding:14px 17px;min-width:142px;background:rgba(255,255,255,.55);color:var(--hot);font:9px/1.9 var(--pixel);text-align:center;box-shadow:0 0 22px var(--glow)}.issue-stamp strong{display:block;font-size:17px;color:#573346}.topline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.42);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.topline b{color:var(--hot);font-weight:600}.archive-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter-btn{font:9px var(--pixel);color:#956b80;background:rgba(255,255,255,.46);border:1px solid rgba(207,75,133,.25);border-radius:999px;padding:9px 13px;cursor:pointer;text-transform:uppercase;transition:.2s}.filter-btn:hover,.filter-btn.active{background:var(--pink);border-color:var(--pink);color:white;box-shadow:0 4px 15px rgba(240,79,145,.22)}.search-wrap{display:flex;align-items:center;gap:8px;color:var(--hot);font-size:10px}.search-wrap input{width:min(250px,55vw);background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--ink);font:11px var(--mono);outline:none}.search-wrap input:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--glow)}.archive-heading{display:flex;align-items:baseline;justify-content:space-between;padding:26px 4px 14px}.archive-heading h2{font:14px var(--pixel);color:#674356}#article-count{font-size:10px;color:var(--hot)}#articles-container{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch;padding:8px 0 70px;width:100%;margin:0}.article{grid-column:span 4;position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid rgba(255,255,255,.95);padding:17px 17px 44px;margin:0!important;border-radius:17px!important;backdrop-filter:blur(14px)!important;color:var(--ink)!important;text-shadow:none!important;overflow:hidden;box-shadow:0 8px 25px rgba(165,79,119,.075),inset 0 1px 0 #fff;transition:transform .22s,border-color .22s,box-shadow .22s}.article:after{content:"";position:absolute;right:0;top:0;width:62px;height:62px;border-top:2px solid rgba(240,79,145,.22);border-right:2px solid rgba(240,79,145,.22);border-radius:0 16px 0 0;pointer-events:none}.article:nth-child(7n+1){grid-column:span 8}.article:nth-child(7n+1) .thumbnail{max-height:330px;object-fit:cover}.article:hover{border-color:rgba(240,79,145,.58);transform:translateY(-3px);box-shadow:0 14px 32px rgba(165,79,119,.14),0 0 0 3px rgba(240,79,145,.07)}.article .micro{order:0;margin-bottom:10px;font-size:8px;letter-spacing:.08em;color:#c14c83}.article-content{order:1}.article-content h3{font:600 clamp(14px,1.4vw,19px)/1.35 var(--mono)!important;color:#59364b!important;margin:0 0 13px!important;text-transform:uppercase;overflow-wrap:anywhere;letter-spacing:-.035em}.thumbnail-link{order:2;display:block;width:100%;margin:0 0 14px;overflow:hidden;background:#f8dce7;border:1px solid rgba(207,75,133,.22);border-radius:12px}.thumbnail{display:block;width:100%!important;max-width:none!important;height:185px;object-fit:cover;margin:0!important;border:0!important;filter:saturate(.88) contrast(1.03);transition:filter .25s,transform .4s}.article:hover .thumbnail{filter:saturate(1.06);transform:scale(1.018)}.article p{order:3;color:#654c5b!important;font:11px/1.8 var(--mono)!important;margin:0 0 12px!important}.article p:last-of-type{margin-bottom:10px!important}.article a:not(.thumbnail-link){color:var(--hot)}.buttons-container{position:absolute!important;right:14px!important;bottom:12px!important;display:flex;gap:10px}.share-btn,.link-btn{font:15px var(--mono)!important;color:var(--hot)!important;text-decoration:none}.empty-state{display:none;grid-column:1/-1;padding:60px 10px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.35)}.site-footer{border-top:1px solid var(--line);padding:20px 4px 36px;display:flex;justify-content:space-between;gap:20px;color:#9b7187;font-size:9px;text-transform:uppercase}.site-footer b{color:var(--hot);font-weight:600}canvas{position:fixed!important;inset:0;z-index:0!important;pointer-events:none;opacity:.16}#articles-container .article[hidden]{display:none!important}
+@media(max-width:900px){.article{grid-column:span 6}.article:nth-child(7n+1){grid-column:span 12}}
+@media(max-width:600px){.site-shell{width:calc(100% - 22px)}.masthead{grid-template-columns:1fr;padding:30px 22px 24px;margin-top:16px;border-radius:18px}.masthead:after{right:17px;top:12px;font-size:7px}.brand{font-size:clamp(26px,9vw,42px)}.issue-stamp{justify-self:start}.topline{font-size:8px}.archive-tools{align-items:flex-start}.filters{width:100%}.search-wrap{width:100%}.search-wrap input{flex:1}.article,.article:nth-child(7n+1){grid-column:span 12}.article:nth-child(7n+1) .thumbnail{max-height:230px}.thumbnail{height:205px}.site-footer{flex-direction:column}}
+</style>
   </head>
   <body>
-    <div id="pdf-banner">tiny systems and fleeting sensations logic — 9 USD (coming soon)</div>  
-<div id="articles-container">
+    <div id="pdf-banner">tiny systems and fleeting sensations logic — 9 USD (coming soon)</div>
+<div class="site-shell">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">PERSONAL DIGITAL ARCHIVE / INTERFACE 01</div>
+      <h1 class="brand">PALE CIRCUIT<span>DIARY.EXE</span></h1>
+      <p class="dek">A living index of games, interfaces, fandom, hardware, visual culture, and digital life. Continuously updated field notes.</p>
+    </div>
+    <div class="issue-stamp">SYSTEM FILE<strong>PC—026</strong>ONLINE / 2026</div>
+  </header>
+  <div class="topline"><span><b>STATUS:</b> LIVE / CONTINUOUS</span><span><b>MODE:</b> DIGITAL FIELD NOTES</span><span><b>INDEX:</b> ALL ENTRIES</span></div>
+  <nav class="archive-tools" aria-label="Article filters">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">ALL FILES</button>
+      <button class="filter-btn" data-filter="games">GAME STUDIES</button>
+      <button class="filter-btn" data-filter="culture">DIGITAL CULTURE</button>
+      <button class="filter-btn" data-filter="visual">VISUAL ARCHIVE</button>
+      <button class="filter-btn" data-filter="systems">SYSTEMS / LIFE</button>
+    </div>
+    <label class="search-wrap">FIND <input id="archive-search" type="search" placeholder="search archive..." autocomplete="off"></label>
+  </nav>
+  <div class="archive-heading"><h2>/// ARCHIVE ENTRIES</h2><span id="article-count">INDEXING...</span></div>
+  <div id="articles-container"><div class="empty-state">NO MATCHING FILES FOUND.</div></div>
+  <footer class="site-footer"><span>PALE CIRCUIT DIARY <b>///</b> DIGITAL FIELD NOTES</span><span>NO FINAL VERSION / <b>STILL PROCESSING</b></span></footer>
+</div>
+<div id="legacy-articles" hidden>
   <div class="article" id="steam-next-fest-2026" data-title="STEAM_NEXT_FEST_2026" data-url="https://axaxayacatl.github.io/palecircuitdiary/">
     <div class="article-content">
       <h3>STEAM NEXT FEST 2026.</h3>
@@ -913,7 +811,8 @@
                                                                                           </div>
                                                                                         </div>
                                                                                       </div>
-                                                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+                                                                                      </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
                                                                                       <script>
                                                                                         let drops = [];
 
@@ -947,7 +846,7 @@
                                                                                         }
 
                                                                                         function draw() {
-                                                                                          background('#FFE4EC');
+                                                                                          background('#090809');
                                                                                           for (let i = drops.length - 1; i >= 0; i--) {
                                                                                             drops[i].update();
                                                                                             drops[i].show();
@@ -987,5 +886,55 @@
                                                                                           }).catch(err => console.error('Failed to copy site info', err));
                                                                                         }
                                                                                       </script>
-  </body>
+  
+<script>
+(() => {
+  const destination = document.querySelector('#articles-container');
+  const legacy = document.querySelector('#legacy-articles');
+  const articles = [...legacy.querySelectorAll('.article')];
+  const empty = destination.querySelector('.empty-state');
+  articles.forEach((article, index) => {
+    article.dataset.archiveIndex = String(index + 1).padStart(3, '0');
+    const heading = article.querySelector('h3')?.textContent || article.dataset.title || 'UNTITLED';
+    const haystack = (heading + ' ' + article.textContent).toLowerCase();
+    let category = 'systems';
+    if (/game|steam|arcade|player|mechanic|gaming|rhythm|rpg|galerians|fatal frame|baking|cooking/.test(haystack)) category = 'games';
+    if (/discord|online|digital|avatar|fandom|community|internet|social|platform|virtual/.test(haystack)) category = 'culture';
+    if (/design|visual|image|character|aesthetic|fashion|art|doll|photograph/.test(haystack)) category = 'visual';
+    article.dataset.category = category;
+    const serial = document.createElement('div');
+    serial.className = 'micro';
+    serial.textContent = 'ENTRY / ' + article.dataset.archiveIndex + ' — ' + category.toUpperCase();
+    article.insertBefore(serial, article.firstChild);
+    destination.insertBefore(article, empty);
+  });
+  legacy.remove();
+  const buttons = [...document.querySelectorAll('.filter-btn')];
+  const search = document.querySelector('#archive-search');
+  const count = document.querySelector('#article-count');
+  let active = 'all';
+  function update() {
+    const term = search.value.trim().toLowerCase();
+    let shown = 0;
+    articles.forEach(article => {
+      const matchCategory = active === 'all' || article.dataset.category === active;
+      const matchText = !term || article.textContent.toLowerCase().includes(term);
+      const visible = matchCategory && matchText;
+      article.hidden = !visible;
+      if (visible) shown++;
+    });
+    count.textContent = String(shown).padStart(3, '0') + ' / ' + String(articles.length).padStart(3, '0') + ' FILES';
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    active = button.dataset.filter;
+    buttons.forEach(item => item.classList.toggle('active', item === button));
+    update();
+  }));
+  search.addEventListener('input', update);
+  update();
+})();
+</script>
+
+</body>
 </html>
